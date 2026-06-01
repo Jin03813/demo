@@ -1,0 +1,147 @@
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<div class="fatherbox">
+  <div class="bar">
+    <div class="insideBox">
+      @if(step == 1){
+      <div class="citybar">
+        @for(item of locationArrray; track $index){
+        <button class="btn" (click)="seleccityName(item.LocationName,item.WeatherElement)">
+          {{item.LocationName}}</button>
+        }
+      </div>
+      }
+      @if(step == 2){
+      <div class="contentBar">
+        @if(selName){
+        @for(item of weather;track $index){
+        <button class="btn" (click)="elemen(item.ElementName)">{{item.ElementName}}</button>
+        }
+        }
+      </div>
+      }
+
+    </div>
+    <div class="res " >
+      <button class="btn" (click)="res()">
+        返回
+      </button>
+    </div>
+
+
+  </div>
+
+
+  <div class="card" text-sm>
+    <div class="cardcentent">
+    <h1>澎湖縣:{{selName}}三天天氣預報</h1>
+    </div>
+
+    @for(item2 of weather;track $index){
+    @if( item2.ElementName === content){
+    @if(content=='溫度'){
+    @for(i of item2.Time; track $index){
+    <div class="cardcentent">
+      <p class="time">{{ i.DataTime }}</p>
+      <p class="vale">{{i.ElementValue[0].Temperature}}</p>
+
+    </div>
+
+    }
+    }
+    @if(content=='露點溫度'){
+    @for(i of item2.Time; track $index){
+    <div class="cardcentent">
+
+      <p class="time">{{ i.DataTime }}</p>
+      <p class="vale">{{i.ElementValue[0].DewPoint}}</p>
+
+    </div>
+    }
+    }
+    @if(content=='相對濕度'){
+    @for(i of item2.Time; track $index){
+    <div class="cardcentent">
+
+      <p class="time">{{ i.DataTime }}</p>
+
+      <p class="vale">{{i.ElementValue[0].RelativeHumidity}}</p>
+    </div>
+    }
+    }
+    @if(content=='體感溫度'){
+    @for(i of item2.Time; track $index){
+    <div class="cardcentent">
+      <p class="time">{{ i.DataTime }}</p>
+      <p class="vale">{{i.ElementValue[0].ApparentTemperature}}</p>
+
+    </div>
+    }
+    }
+    @if(content=='舒適度指數'){
+    @for(i of item2.Time; track $index){
+    <div class="cardcentent">
+      <p class="time">{{ i.DataTime }}</p>
+      <p class="vale">{{i.ElementValue[0].ComfortIndex}}</p>
+      <p class="vale">{{i.ElementValue[0].ComfortIndexDescription}}</p>
+    </div>
+
+    }
+    }
+    @if(content=='風速'){
+    @for(i of item2.Time; track $index){
+    <div class="cardcentent">
+      <p class="time">{{ i.DataTime }}</p>
+      <p class="vale">{{i.ElementValue[0].ComfortIndex}}</p>
+      <p class="vale">蒲福風級:{{i.ElementValue[0].BeaufortScale}}</p>
+      <p class="vale">風速:{{i.ElementValue[0].WindSpeed}}</p>
+    </div>
+    }
+    }
+    @if(content=='風向'){
+    @for(i of item2.Time; track $index){
+    <div class="cardcentent">
+      <p class="time">{{ i.DataTime }}</p>
+      <p class="vale">{{i.ElementValue[0].ComfortIndex}}</p>
+      <p class="vale">{{i.ElementValue[0].WindDirection}}</p>
+    </div>
+    }
+    }
+    @if(content=='3小時降雨機率'){
+    @for(i of item2.Time; track $index){
+    <div class="cardcentent">
+      <p class="time">始：{{ i.StartTime }}</p>
+      <p class="time">終：{{ i.EndTime }}</p>
+
+      <p class="vale">{{i.ElementValue[0].ComfortIndex}}</p>
+      <p class="vale">{{i.ElementValue[0].ProbabilityOfPrecipitation}}趴</p>
+    </div>
+    }
+    }
+    @if(content=='天氣現象'){
+    @for(i of item2.Time; track $index){
+    <div class="cardcentent">
+      <p class="time">始：{{ i.StartTime }}</p>
+      <p class="time">終：{{ i.EndTime }}</p>
+      <p class="vale">{{i.ElementValue[0].ComfortIndex}}</p>
+      <p class="vale">{{i.ElementValue[0].Weather}}</p>
+      <p class="vale">WeatherCode：{{i.ElementValue[0].WeatherCode}}</p>
+    </div>
+    }
+    }
+    @if(content=='天氣預報綜合描述'){
+    @for(i of item2.Time; track $index){
+    <div class="cardcentent">
+      <p class="time">始：{{ i.StartTime }}</p>
+      <p class="time">終：{{ i.EndTime }}</p>
+      <p class="vale">{{i.ElementValue[0].WeatherDescription}}</p>
+    </div>
+    }
+    }
+    }
+    }
+  </div>
+
+
+
+</div>
